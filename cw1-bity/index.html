@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -28,6 +29,29 @@
         <p id="pojedynczy" aria-live="polite"></p>
       </form>
 
+      <!-- DODANO: Konwersja w drugą stronę -->
+
+      <h2>Konwersja na system dziesiętny</h2>
+
+      <form id="formularzOdwrotny" class="panel">
+        <label for="system">Wybierz system liczbowy</label>
+        <select id="system">
+          <option value="2">Binarny (BIN)</option>
+          <option value="16">Szesnastkowy (HEX)</option>
+        </select>
+
+        <label for="liczbaOdwrotna">Podaj liczbę</label>
+        <input id="liczbaOdwrotna" type="text" placeholder="np. 1101 lub FF" autocomplete="off" required>
+
+        <div class="actions">
+          <button type="submit">Przelicz na dziesiętny</button>
+        </div>
+
+        <p id="wynikOdwrotny" aria-live="polite"></p>
+      </form>
+
+      <!-- KONIEC DODANEGO FORMULARZA -->
+
       <h2>Klucz przykładów</h2>
       <div id="klucz"></div>
 
@@ -42,6 +66,7 @@
 
   <script>
     /* ========== TU EDYTUJESZ ========== */
+
 // POZIOM 0.
 // Zwróć tekst z samych znaków 0 i 1, bez przedrostka.
 // Przykład: naBity(13) ma zwrócić "1101". Liczba 0 ma zwrócić "0".
@@ -54,6 +79,16 @@ function naBity(liczba) {
 // Przykład: naHex(13) ma zwrócić "D", naHex(255) ma zwrócić "FF".
 function naHex(liczba) {
   return liczba.toString(16).toUpperCase();
+}
+
+// DODANO: Konwersja z systemu binarnego na dziesiętny.
+function zBitow(liczba) {
+  return parseInt(liczba, 2).toString();
+}
+
+// DODANO: Konwersja z systemu szesnastkowego na dziesiętny.
+function zHex(liczba) {
+  return parseInt(liczba, 16).toString();
 }
 
     // POZIOM 2. Dopisz własne wiersze. Oczekiwany wynik policz najpierw ręcznie.
@@ -221,6 +256,43 @@ function naHex(liczba) {
     });
 
     rysujKlucz();
+
+    /* ========== DODANO: OBSŁUGA KONWERSJI ODWROTNEJ ========== */
+
+    document.getElementById("formularzOdwrotny").addEventListener("submit", function (zdarzenie) {
+      zdarzenie.preventDefault();
+
+      var system = document.getElementById("system").value;
+      var liczba = document.getElementById("liczbaOdwrotna").value.trim();
+      var miejsce = document.getElementById("wynikOdwrotny");
+      var wynik;
+
+      if (system === "2") {
+        if (!/^[01]+$/.test(liczba)) {
+          miejsce.textContent = "Błąd: liczba binarna może zawierać tylko 0 i 1.";
+          return;
+        }
+
+        wynik = zBitow(liczba);
+      } else {
+        if (!/^[0-9A-Fa-f]+$/.test(liczba)) {
+          miejsce.textContent = "Błąd: liczba HEX może zawierać tylko cyfry 0-9 i litery A-F.";
+          return;
+        }
+
+        wynik = zHex(liczba);
+      }
+
+      if (!Number.isSafeInteger(Number(wynik))) {
+        miejsce.textContent = "Błąd: liczba jest za duża na bezpieczne przeliczenie.";
+        return;
+      }
+
+      miejsce.textContent = 'Wynik dziesiętny: "' + wynik + '"';
+    });
+
+    /* ========== KONIEC DODANEGO KODU ========== */
+
   </script>
 </body>
 </html>
