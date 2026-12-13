@@ -15,13 +15,12 @@ Data w postaci `RRRR-MM-DD`. W kolumnie „wynik” wpisz `OK` albo `błąd`.
       return "";
     }
 
-    // POZIOM 0.
-    // Zwróć tekst z wielkich znaków 0-9 i A-F, bez przedrostka.
-    // Przykład: naHex(13) ma zwrócić "D", naHex(255) ma zwrócić "FF".
+    POZIOM 0.
+    Zwróć tekst z wielkich znaków 0-9 i A-F, bez przedrostka.
+    Przykład: naHex(13) ma zwrócić "D", naHex(255) ma zwrócić "FF".
     function naHex(liczba) {
       return "";
-    }
-  |// POZIOM 0.
+    } |// POZIOM 0.
 // Zwróć tekst z samych znaków 0 i 1, bez przedrostka.
 // Przykład: naBity(13) ma zwrócić "1101". Liczba 0 ma zwrócić "0".
 function naBity(liczba) {
