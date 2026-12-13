@@ -1,3 +1,4 @@
+
 # Dziennik użycia AI
 
 Zapisuj tu każde istotne pytanie do narzędzia AI (czat, generator kodu, asystent w edytorze). Deklaracja jest obowiązkowa, także wtedy, gdy z AI nie korzystasz: wpisz wtedy wiersz „nie korzystałem” przy danym ćwiczeniu.
@@ -8,48 +9,7 @@ Data w postaci `RRRR-MM-DD`. W kolumnie „wynik” wpisz `OK` albo `błąd`.
 
 | Data | Ćwiczenie | Narzędzie | Czego zapytałem (prompt) | Skrót odpowiedzi | Jak sprawdziłem | Wynik |
 | --- | --- | --- | --- | --- | --- | --- |
-|2026-12-13|1||Kod ma być w javascript, zwracać tekst w cudzysłowiu jako string a nie liczba,  Wklej kod w miejsce return "", tak żeby funkcja nadal miała instrukcję return. Reszty pliku nie usuwaj. Polecenia masz w komenatrzach.  // POZIOM 0.
-    // Zwróć tekst z samych znaków 0 i 1, bez przedrostka.
-    // Przykład: naBity(13) ma zwrócić "1101". Liczba 0 ma zwrócić "0".
-    function naBity(liczba) {
-      return "";
-    }
-
-    POZIOM 0.
-    Zwróć tekst z wielkich znaków 0-9 i A-F, bez przedrostka.
-    Przykład: naHex(13) ma zwrócić "D", naHex(255) ma zwrócić "FF".
-    function naHex(liczba) {
-      return "";
-    } |// POZIOM 0.
-// Zwróć tekst z samych znaków 0 i 1, bez przedrostka.
-// Przykład: naBity(13) ma zwrócić "1101". Liczba 0 ma zwrócić "0".
-function naBity(liczba) {
-  return liczba.toString(2);
-}
-
-// POZIOM 0.
-// Zwróć tekst z wielkich znaków 0-9 i A-F, bez przedrostka.
-// Przykład: naHex(13) ma zwrócić "D", naHex(255) ma zwrócić "FF".
-function naHex(liczba) {
-  return liczba.toString(16).toUpperCase();
-}
-
-
-Wyjaśnienie:
-- .toString(2) – zamienia liczbę na tekst w systemie binarnym.
-- .toString(16) – zamienia liczbę na tekst w systemie szesnastkowym.
-- .toUpperCase() – zamienia małe litery na wielkie.
-Obie funkcje zwracają typ string, a nie number.
-
-Przykładowe wyniki:
-naBity(13);  // "1101"
-naBity(0);   // "0"
-naHex(13);   // "D"
-naHex(255);  // "FF"
-naHex(0);    // "0"
-
-
-Zmieniłem wyłącznie zawartość instrukcji return. |Przeliczyłem w kalkulatorze|OK|
+| 2026-12-13 | 1 | ChatGPT | Kod ma być w JavaScript i zwracać tekst jako string, a nie liczbę. Wklej kod w miejsce `return ""`, tak żeby funkcja nadal miała instrukcję return. Reszty pliku nie usuwaj. Funkcja naBity ma zwracać liczbę w systemie binarnym bez przedrostka, np. 13 jako "1101", a 0 jako "0". Funkcja naHex ma zwracać liczbę w systemie szesnastkowym wielkimi literami, np. 13 jako "D", a 255 jako "FF". | `function naBity(liczba) { return liczba.toString(2); }` <br><br> `function naHex(liczba) { return liczba.toString(16).toUpperCase(); }` <br><br> Metoda toString(2) zamienia liczbę na tekst w systemie binarnym, toString(16) w systemie szesnastkowym, a toUpperCase() zamienia małe litery na wielkie. Obie funkcje zwracają typ string. | Przeliczyłem w kalkulatorze. | OK |
 
 ## Czego tu nie wpisuj
 
