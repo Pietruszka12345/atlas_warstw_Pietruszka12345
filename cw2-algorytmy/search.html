@@ -103,7 +103,7 @@
         }
         if (wartosc < cel) {
           slad.push({ miejsce: srodek + 1, wartosc: wartosc, werdykt: "za mała — zostawiam prawą część" });
-          lewy = srodek;
+          lewy = srodek + 1;
         } else {
           slad.push({ miejsce: srodek + 1, wartosc: wartosc, werdykt: "za duża — zostawiam lewą część" });
           prawy = srodek - 1;
