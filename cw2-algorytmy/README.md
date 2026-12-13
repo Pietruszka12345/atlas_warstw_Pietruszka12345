@@ -28,23 +28,26 @@ Rysunek jest szkieletem wyszukiwania **liniowego**. GitHub pokazuje go jako diag
 
 ```mermaid
 flowchart TD
-    A[Start] --> B["Ustaw i = 0 oraz kroki = 0"]
-    B --> C{Czy koniec listy}
-    C -->|tak| D["Uzupełnij — co zwrócić, gdy liczby nie ma"]
-    C -->|nie| E{"Czy element i równy szukanemu"}
-    E -->|tak| F["Zwróć pozycję i"]
-    E -->|nie| G["Uzupełnij — co zrobić z i oraz z krokami"]
-    G --> C
+    A([Start]) --> B["i = 0, kroki = 0"]
+    B --> C{"Czy i < długość listy?"}
+    C -->|Nie| D["Zwróć: nie znaleziono"]
+    C -->|Tak| E["Zwiększ licznik kroków o 1"]
+    E --> F{"Czy lista i = cel?"}
+    F -->|Tak| G["Zwróć: znaleziono, miejsce i + 1"]
+    F -->|Nie| H["i = i + 1"]
+    H --> C
+    D --> I([Koniec])
+    G --> I
 ```
 
 ### Mój opis (poziom 0)
 
 Zastąp ten akapit własnym tekstem.
 
-- Wyszukiwanie liniowe idzie tak: …
-- Pola „uzupełnij” powinny znaczyć: …
-- Wyszukiwanie binarne różni się tym, że: …
-- Wyszukiwanie binarne działa na posortowanej liście, bo: …
+- Wyszukiwanie liniowe idzie tak: polega na sprawdzaniu kolejnych elementów listy od początku, aż do znalezienia szukanej liczby lub osiągnięcia końca listy.
+- Pola „uzupełnij” powinny znaczyć zwrócenie informacji o braku liczby na liście oraz przejście do następnego elementu i zwiększenie licznika kroków po nieudanym porównaniu.
+- Wyszukiwanie binarne różni się tym, że sprawdza środkowy element i odrzuca część listy, w której szukanej liczby nie może być
+- Wyszukiwanie binarne działa na posortowanej liście, ponieważ tylko wtedy można określić, po której stronie środkowego elementu należy dalej szukać.
 
 Wyszukiwanie binarne patrzy na środek pozostałego fragmentu listy. Gdy szukana liczba jest mniejsza od środkowego elementu, zostaje lewa część. Gdy jest większa — prawa. Za każdym razem odrzucasz około połowy tego, co jeszcze zostało. Na nieposortowanej liście ten wniosek o lewej i prawej części byłby fałszywy.
 
