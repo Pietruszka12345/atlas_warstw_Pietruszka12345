@@ -64,8 +64,8 @@ Wyszukiwanie binarne patrzy na środek pozostałego fragmentu listy. Gdy szukana
 
 | Szukana wartość | Jest na liście? | Kroki liniowo | Kroki binarnie |
 | --- | --- | --- | --- |
-| | | | |
-| | | | |
+| 47 | Tak | 16 | 5 |
+| 3 | Nie | 16 | 4 |
 
 Zdanie o różnicy:
 
