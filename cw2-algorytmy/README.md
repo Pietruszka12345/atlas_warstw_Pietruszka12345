@@ -29,11 +29,11 @@ Rysunek jest szkieletem wyszukiwania **liniowego**. GitHub pokazuje go jako diag
 ```mermaid
 flowchart TD
     A([Start]) --> B["i = 0, kroki = 0"]
-    B --> C{"Czy i < długość listy?"}
-    C -->|Nie| D["Zwróć: nie znaleziono"]
-    C -->|Tak| E["Zwiększ licznik kroków o 1"]
-    E --> F{"Czy lista i = cel?"}
-    F -->|Tak| G["Zwróć: znaleziono, miejsce i + 1"]
+    B --> C{"Czy na liscie pozostal element?"}
+    C -->|Nie| D["Zwroc: nie znaleziono"]
+    C -->|Tak| E["kroki = kroki + 1"]
+    E --> F{"Czy element jest rowny szukanej liczbie?"}
+    F -->|Tak| G["Zwroc: znaleziono, miejsce = i + 1"]
     F -->|Nie| H["i = i + 1"]
     H --> C
     D --> I([Koniec])
